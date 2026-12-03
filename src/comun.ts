@@ -43,10 +43,15 @@ export function iniciarComun() {
 
   // cabecera: sólida al bajar, se esconde al seguir bajando y vuelve al subir
   const cab = $('[data-cabecera]')!;
+  const logo = $<HTMLImageElement>('.cabecera__logo img')!;
   let ultimo = 0;
   const alScroll = () => {
     const y = window.scrollY;
-    cab.classList.toggle('cabecera--solida', y > 40 || document.body.dataset.pagina === 'proyecto' && y > 10);
+    const solida = y > 40 || document.body.dataset.pagina === 'proyecto' && y > 10 || document.body.classList.contains('menu-abierto');
+    cab.classList.toggle('cabecera--solida', solida);
+    // logo azul sobre la cabecera blanca, blanco sobre el azul
+    const src = solida ? 'logo-tr3s-azul.svg' : 'logo-tr3s-blanco.svg';
+    if (!logo.src.endsWith(src)) logo.src = src;
     cab.classList.toggle('cabecera--oculta', y > 400 && y > ultimo && !document.body.classList.contains('menu-abierto'));
     ultimo = y;
   };
@@ -57,7 +62,7 @@ export function iniciarComun() {
   const boton = $<HTMLButtonElement>('[data-menu]')!;
   const menu = $('[data-menu-movil]')!;
   boton.addEventListener('click', () => (menu.hidden ? abrirMenu() : cerrarMenu()));
-  function abrirMenu() { menu.hidden = false; boton.setAttribute('aria-expanded', 'true'); document.body.classList.add('menu-abierto'); cab.classList.add('cabecera--solida'); lenis?.stop(); gsap.from(menu.children, { y: 30, opacity: 0, stagger: 0.06, duration: 0.5, ease: 'power3.out' }); }
+  function abrirMenu() { menu.hidden = false; boton.setAttribute('aria-expanded', 'true'); document.body.classList.add('menu-abierto'); alScroll(); lenis?.stop(); gsap.from(menu.children, { y: 30, opacity: 0, stagger: 0.06, duration: 0.5, ease: 'power3.out' }); }
   function cerrarMenu() { if (menu.hidden) return; menu.hidden = true; boton.setAttribute('aria-expanded', 'false'); document.body.classList.remove('menu-abierto'); lenis?.start(); alScroll(); }
   for (const a of $$('a', menu)) a.addEventListener('click', cerrarMenu);
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarMenu(); });

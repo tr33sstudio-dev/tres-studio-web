@@ -80,11 +80,17 @@ if (!MENOS_MOVIMIENTO) {
   // portada: el título sube línea por línea
   gsap.from('[data-titulo] .linea > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.12, delay: 0.15 });
   gsap.from('.hero [data-aparece]', { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out', stagger: 0.12, delay: 0.45 });
-  gsap.from('[data-dado]', { opacity: 0, scale: 0.6, rotate: -30, duration: 1.4, ease: 'elastic.out(1, .6)', delay: 0.3 });
+  gsap.from('[data-cubo]', { opacity: 0, scale: 0.7, rotate: -60, duration: 1.3, ease: 'back.out(1.6)', delay: 0.3, transformOrigin: '50% 50%' });
 
-  // el dado gira con el scroll y flota en reposo
-  gsap.to('[data-cubo]', { rotateX: 340, rotateY: 400, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-  gsap.to('[data-dado]', { y: -16, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  // el dado flota en reposo, sigue un poco al mouse y se ladea un poco al bajar
+  gsap.to('[data-dado]', { y: -14, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.to('.dado__sombra', { scaleX: 0.82, opacity: 0.7, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.to('[data-dado]', { rotate: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
+  if (matchMedia('(hover: hover)').matches) {
+    const ladeoX = gsap.quickTo('[data-cubo]', 'x', { duration: 0.8, ease: 'power3.out' });
+    const ladeoY = gsap.quickTo('[data-cubo]', 'y', { duration: 0.8, ease: 'power3.out' });
+    $('.hero')!.addEventListener('pointermove', (e) => { ladeoX((e.clientX / innerWidth - 0.5) * 24); ladeoY((e.clientY / innerHeight - 0.5) * 18); });
+  }
   gsap.to('.hero__contenido', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // cinta infinita que acelera con la velocidad del scroll
