@@ -69,15 +69,3 @@ export function iniciarComun() {
 
   const anio = $('[data-anio]'); if (anio) anio.textContent = String(new Date().getFullYear());
 }
-
-/** Títulos y bloques que aparecen al entrar en pantalla. */
-export function animarEntradas(raiz: ParentNode = document) {
-  if (MENOS_MOVIMIENTO) return;
-  const elementos = $$('[data-revela], .revelar', raiz);
-  for (const e of elementos) e.classList.add('revelar');
-  ScrollTrigger.batch(elementos, {
-    start: 'top 88%',
-    once: true,
-    onEnter: (lote) => gsap.to(lote, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.09, overwrite: true }),
-  });
-}

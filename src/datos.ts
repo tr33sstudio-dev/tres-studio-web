@@ -196,12 +196,22 @@ export const PROYECTOS: Proyecto[] = [
 ];
 
 export const SERVICIOS = [
-  { titulo: 'Experiencias interactivas', texto: 'Mundos en 3D que se recorren desde el navegador: capacitaciones, recorridos de marca y simuladores que se aprenden haciendo.' },
-  { titulo: 'Branding', texto: 'Marcas con propósito: del nombre y el logo al manual, con una voz y una identidad que se reconocen y se recuerdan.' },
-  { titulo: 'Modelado 3D', texto: 'Productos, personajes, escenarios y stands en 3D, para verlos y venderlos antes de producirlos.' },
-  { titulo: 'Diseño UX/UI', texto: 'Sitios y apps que se ven bien y se entienden solos, en el celular y en el computador.' },
-  { titulo: 'Motion graphics', texto: 'Ideas en movimiento: explicativos, spots y piezas animadas que capturan la atención desde el primer segundo.' },
-  { titulo: 'Redes sociales', texto: 'Estrategia y contenido que construyen comunidad alrededor de tu marca.' },
+  { titulo: 'Experiencias interactivas', texto: 'Mundos en 3D que se recorren desde el navegador: capacitaciones, recorridos de marca y simuladores.', foto: A + 'c-tienda.jpg', proyecto: 'academia-punto-de-venta' },
+  { titulo: 'Branding y logos', texto: 'Nombre, logotipo y las piezas donde la marca vive todos los días.', foto: P + 'marca-nowaste.jpg', proyecto: 'nowaste-kitchen' },
+  { titulo: 'Modelado 3D', texto: 'Productos, personajes, escenarios y stands para verlos antes de producirlos.', foto: P + '3d-producto.jpg', proyecto: 'producto-3d' },
+  { titulo: 'Diseño UX/UI', texto: 'Sitios y apps pensados primero para el celular.', foto: P + 'ux-target.jpg', proyecto: 'target-investigations' },
+  { titulo: 'Motion graphics', texto: 'Explicativos, spots y piezas animadas en 2D y 3D.', foto: P + 'motion-redbull.jpg', proyecto: 'motion-graphics' },
+  { titulo: 'Contenido para redes', texto: 'Carruseles y publicaciones con la línea de la marca.', foto: P + 'redes-carrusel.jpg', proyecto: 'redes-sociales' },
+];
+
+/** Herramientas con las que trabaja el estudio (íconos reales en public/iconos). */
+export const HERRAMIENTAS = [
+  { nombre: 'Blender', icono: 'iconos/blender.svg' },
+  { nombre: 'Figma', icono: 'iconos/figma.svg' },
+  { nombre: 'After Effects', icono: 'iconos/after-effects.svg' },
+  { nombre: 'Premiere Pro', icono: 'iconos/premiere.svg' },
+  { nombre: 'Unity', icono: 'iconos/unity.svg' },
+  { nombre: 'Babylon.js', icono: 'iconos/babylondotjs.svg' },
 ];
 
 export const CONTACTO = {

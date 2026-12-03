@@ -1,5 +1,5 @@
 // Página de un proyecto (proyecto.html?id=…): se arma con los datos de datos.ts.
-import { iniciarComun, animarEntradas, gsap, ScrollTrigger, MENOS_MOVIMIENTO, $ } from './comun';
+import { iniciarComun, gsap, ScrollTrigger, MENOS_MOVIMIENTO, $ } from './comun';
 import { PROYECTOS, CATEGORIAS, type Imagen, type Proyecto } from './datos';
 
 const id = new URLSearchParams(location.search).get('id');
@@ -11,7 +11,7 @@ document.querySelector('meta[name="description"]')?.setAttribute('content', p.ba
 
 const raiz = $('[data-caso]')!;
 const nombreCat = (c: string) => CATEGORIAS.find((x) => x.id === c)?.nombre ?? c;
-const figura = (im: Imagen) => `<figure class="revelar ${im.ancho === 'completo' ? 'completo' : ''}"><img src="${im.src}" alt="${im.alt}" loading="lazy" decoding="async" /></figure>`;
+const figura = (im: Imagen) => `<figure class="${im.ancho === 'completo' ? 'completo' : ''}"><img src="${im.src}" alt="${im.alt}" loading="lazy" decoding="async" /></figure>`;
 const galeria = (ims: Imagen[]) => {
   if (!ims.length) return '';
   const celulares = ims.every((x) => x.ancho === 'celular');
@@ -38,24 +38,23 @@ raiz.innerHTML = `
     </div>
   </div>
   <section class="caso__info">
-    <div class="revelar">
+    <div>
       <p class="caso__resumen">${p.resumen}</p>
       ${p.enlaces?.length ? `<div class="caso__enlaces" style="margin-top:28px">${p.enlaces.map((e, k) => `<a class="boton ${k ? 'boton--linea' : ''}" href="${e.url}" ${externo(e.url) ? 'target="_blank" rel="noopener"' : ''}>${e.texto}${externo(e.url) ? ' ↗' : ''}</a>`).join('')}</div>` : ''}
     </div>
-    <aside class="caso__ficha revelar">
+    <aside class="caso__ficha">
       <div><h3>Servicios</h3><ul>${p.servicios.map((s) => `<li>${s}</li>`).join('')}</ul></div>
       ${p.herramientas?.length ? `<div><h3>Herramientas</h3><ul>${p.herramientas.map((s) => `<li>${s}</li>`).join('')}</ul></div>` : ''}
     </aside>
   </section>
   <div class="caso__bloques">
-    ${(p.bloques ?? []).map((b) => `<section class="bloque"><div class="bloque__texto revelar"><h2>${b.titulo}</h2><p>${b.texto}</p></div>${galeria(b.imagenes ?? [])}</section>`).join('')}
+    ${(p.bloques ?? []).map((b) => `<section class="bloque"><div class="bloque__texto"><h2>${b.titulo}</h2><p>${b.texto}</p></div>${galeria(b.imagenes ?? [])}</section>`).join('')}
     ${p.bloques ? '' : galeria(p.galeria.filter((g) => g.src !== p.portada))}
   </div>
   <a class="caso__siguiente" href="proyecto.html?id=${siguiente.id}"><span>Siguiente proyecto</span><strong>${siguiente.titulo} →</strong></a>
 `;
 
 iniciarComun();
-animarEntradas(raiz);
 
 if (!MENOS_MOVIMIENTO) {
   gsap.from('[data-titulo]', { y: 60, opacity: 0, duration: 1.1, ease: 'power4.out' });

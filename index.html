@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TR3S Studio · Branding, 3D y experiencias interactivas</title>
-  <meta name="description" content="TR3S Studio diseña marcas, modelos 3D, sitios y experiencias interactivas que la gente usa, toca y recuerda." />
+  <meta name="description" content="TR3S Studio es un estudio en Colombia de branding, modelado 3D, diseño UX/UI y experiencias interactivas en el navegador." />
   <meta name="theme-color" content="#3544D5" />
   <link rel="icon" href="dado-azul.svg" type="image/svg+xml" />
   <meta property="og:title" content="TR3S Studio" />
@@ -12,38 +12,36 @@
   <meta property="og:image" content="proyectos/academia/c-pasillo.jpg" />
 </head>
 <body>
-  <a class="saltar" href="#trabajo">Saltar al trabajo</a>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="cabecera" data-cabecera>
     <a class="cabecera__logo" href="./" aria-label="TR3S Studio, inicio"><img src="logo-tr3s-blanco.svg" alt="TR3S Studio" width="120" height="41" /></a>
     <nav class="cabecera__nav" aria-label="Principal" data-nav>
       <a href="#trabajo">Trabajo</a>
       <a href="#servicios">Servicios</a>
-      <a href="#proceso">Cómo trabajamos</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="boton boton--chico" href="#contacto">Hablemos</a>
     <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu><span></span><span></span><span class="visual-oculto">Menú</span></button>
   </header>
   <div class="menu-movil" id="menu-movil" data-menu-movil hidden>
-    <a href="#trabajo">Trabajo</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a>
+    <a href="#trabajo">Trabajo</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a>
   </div>
 
-  <main>
+  <main id="contenido">
     <!-- Portada -->
     <section class="hero" id="inicio">
       <div class="hero__panal" aria-hidden="true"></div>
       <div class="hero__contenido">
-        <p class="kicker" data-aparece>Estudio creativo · Colombia</p>
         <h1 class="hero__titulo" data-titulo>
-          <span class="linea"><span>Diseño que</span></span>
-          <span class="linea"><span>se <em>toca</em>, se usa</span></span>
-          <span class="linea"><span>y se recuerda.</span></span>
+          <span class="linea"><span>Branding, 3D y</span></span>
+          <span class="linea"><span>experiencias</span></span>
+          <span class="linea"><span>interactivas</span></span>
         </h1>
-        <p class="hero__bajada" data-aparece>Branding, 3D, UX/UI y experiencias interactivas para marcas que quieren que la gente las viva, no solo las vea.</p>
+        <p class="hero__bajada" data-aparece>TR3S Studio diseña desde el logo de una panadería hasta un supermercado en 3D que se recorre en el celular.</p>
         <div class="hero__acciones" data-aparece>
           <a class="boton" href="#trabajo">Ver proyectos <span aria-hidden="true">↓</span></a>
-          <a class="boton boton--linea" href="#contacto">Contar mi idea</a>
+          <a class="boton boton--linea" href="#contacto">Contar mi proyecto</a>
         </div>
       </div>
       <div class="dado" aria-hidden="true" data-dado>
@@ -63,28 +61,17 @@
       <a class="hero__bajar" href="#destacado" aria-label="Bajar al proyecto destacado"><span></span></a>
     </section>
 
-    <!-- Cinta de servicios -->
-    <div class="cinta" aria-hidden="true">
-      <div class="cinta__pista" data-cinta>
-        <span>Experiencias interactivas</span><b>✦</b><span>Branding</span><b>✦</b><span>Modelado 3D</span><b>✦</b><span>Diseño UX/UI</span><b>✦</b><span>Motion graphics</span><b>✦</b><span>Redes sociales</span><b>✦</b>
-      </div>
-    </div>
-
-    <!-- Proyecto destacado -->
+    <!-- Proyecto destacado: el video crece al bajar (el momento de la página) -->
     <section class="destacado" id="destacado" data-destacado>
       <div class="destacado__fijo">
         <div class="destacado__texto">
-          <p class="kicker">Proyecto destacado · Experiencia interactiva</p>
-          <h2 class="destacado__titulo">Academia del<br />Punto de Venta</h2>
-          <p class="destacado__bajada">Un supermercado en 3D donde los mercaderistas aprenden haciendo, desde el celular y sin instalar nada.</p>
+          <p class="kicker">Proyecto destacado</p>
+          <h2 class="destacado__titulo">Academia del Punto de Venta</h2>
+          <p class="destacado__bajada">Un supermercado en 3D donde los mercaderistas practican surtido, negociación y atención, desde el celular y sin instalar nada.</p>
         </div>
         <div class="destacado__marco" data-marco>
-          <video class="destacado__video" src="proyectos/academia/adelanto.mp4" poster="proyectos/academia/c-pasillo.jpg" muted loop playsinline preload="metadata" data-video></video>
-          <div class="destacado__datos" data-datos>
-            <div><strong>9</strong><span>actividades</span></div>
-            <div><strong>3D</strong><span>en el navegador</span></div>
-            <div><strong>100 %</strong><span>narrada</span></div>
-          </div>
+          <video class="destacado__video" src="proyectos/academia/adelanto.mp4" poster="proyectos/academia/c-pasillo.jpg" muted loop playsinline preload="metadata" aria-label="Adelanto en video de la Academia del Punto de Venta" data-video></video>
+          <button class="destacado__pausa" type="button" aria-pressed="false" data-pausa><span class="visual-oculto">Pausar el video</span><i aria-hidden="true"></i></button>
         </div>
         <div class="destacado__acciones">
           <a class="boton" href="proyecto.html?id=academia-punto-de-venta">Ver el caso</a>
@@ -95,61 +82,50 @@
 
     <!-- Trabajo -->
     <section class="trabajo" id="trabajo">
-      <div class="seccion__cabeza">
-        <p class="kicker">Trabajo</p>
-        <h2 class="seccion__titulo" data-revela>Proyectos que se ven,<br />se usan y se recuerdan</h2>
+      <div class="envoltura">
+        <div class="trabajo__cabeza">
+          <h2 class="seccion__titulo">Proyectos de marca, 3D y web</h2>
+          <div class="filtros" role="group" aria-label="Filtrar proyectos" data-filtros></div>
+        </div>
+        <div class="grilla" data-grilla aria-live="polite"></div>
       </div>
-      <div class="filtros" role="tablist" aria-label="Filtrar proyectos" data-filtros></div>
-      <div class="grilla" data-grilla aria-live="polite"></div>
     </section>
 
-    <!-- Muro de logos -->
-    <section class="logos" id="logos">
-      <div class="seccion__cabeza">
-        <p class="kicker">Logos</p>
-        <h2 class="seccion__titulo" data-revela>Marcas que diseñamos</h2>
-      </div>
-      <div class="logos__muro" data-logos></div>
-    </section>
-
-    <!-- Servicios -->
+    <!-- Servicios: la foto cambia según el servicio -->
     <section class="servicios" id="servicios">
-      <div class="seccion__cabeza">
-        <p class="kicker">Servicios</p>
-        <h2 class="seccion__titulo" data-revela>Lo que hacemos</h2>
-      </div>
-      <ul class="servicios__lista" data-servicios></ul>
-    </section>
-
-    <!-- Proceso (scroll horizontal en computador) -->
-    <section class="proceso" id="proceso" data-proceso>
-      <div class="proceso__fijo">
-        <div class="proceso__cabeza">
-          <p class="kicker">Cómo trabajamos</p>
-          <h2 class="seccion__titulo">De la idea a algo<br />que la gente usa</h2>
+      <div class="envoltura servicios__in">
+        <div class="servicios__texto">
+          <h2 class="seccion__titulo">Servicios</h2>
+          <ul class="servicios__lista" data-servicios></ul>
+          <div class="herramientas">
+            <h3>Herramientas</h3>
+            <ul data-herramientas></ul>
+          </div>
         </div>
-        <div class="proceso__pista" data-pista>
-          <article class="paso"><div class="paso__dado" aria-hidden="true"><i></i></div><h3>Escuchamos</h3><p>Entendemos tu marca, tu público y lo que quieres lograr. Sin plantillas: cada proyecto empieza con preguntas.</p></article>
-          <article class="paso"><div class="paso__dado" aria-hidden="true"><i></i><i></i></div><h3>Imaginamos</h3><p>Bocetos, referencias y prototipos para ver la idea antes de construirla y decidir juntos.</p></article>
-          <article class="paso"><div class="paso__dado" aria-hidden="true"><i></i><i></i><i></i></div><h3>Construimos</h3><p>Diseño, 3D y código hasta el último detalle, probado en los equipos que de verdad usa tu gente.</p></article>
-          <article class="paso"><div class="paso__dado" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Acompañamos</h3><p>Lanzamos contigo, medimos cómo se usa y ajustamos. El proyecto sigue vivo después de entregarlo.</p></article>
-        </div>
+        <div class="servicios__foto" data-servicio-foto></div>
       </div>
     </section>
 
     <!-- Contacto -->
     <section class="contacto" id="contacto">
-      <div class="contacto__panal" aria-hidden="true"></div>
-      <p class="kicker kicker--claro">Contacto</p>
-      <h2 class="contacto__titulo" data-revela>¿Tienes una idea?<br />Hagámosla real.</h2>
-      <div class="contacto__acciones" data-contacto></div>
+      <div class="envoltura contacto__in">
+        <div>
+          <h2 class="contacto__titulo">Cuéntanos qué necesita tu marca</h2>
+          <p class="contacto__bajada">Un logo, un modelo 3D, una web o una experiencia completa: escríbenos con la idea y lo que tienes hasta ahora.</p>
+          <a class="contacto__correo" data-correo></a>
+          <div class="contacto__acciones" data-contacto></div>
+        </div>
+        <img class="contacto__dado" src="dado-blanco.svg" alt="" width="306" height="344" />
+      </div>
     </section>
   </main>
 
   <footer class="pie">
-    <img src="logo-tr3s-blanco.svg" alt="TR3S Studio" width="110" height="38" />
-    <p>© <span data-anio></span> TR3S Studio · Branding, 3D y experiencias interactivas</p>
-    <a href="#inicio">Volver arriba ↑</a>
+    <div class="envoltura pie__in">
+      <img src="logo-tr3s-blanco.svg" alt="TR3S Studio" width="110" height="38" />
+      <p>© <span data-anio></span> TR3S Studio · Colombia. Blender, Figma, After Effects, Premiere Pro, Unity y Babylon.js son marcas de sus dueños.</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
   </footer>
 
   <script type="module" src="/src/main.ts"></script>
